@@ -22,10 +22,11 @@ body{margin:0;background:#f5f5f7;color:#111;font-family:-apple-system,BlinkMacSy
 .card{display:flex;align-items:center;min-height:112px;padding:15px;background:rgba(255,255,255,.97);border-radius:22px;box-shadow:0 5px 20px rgba(0,0,0,.055),0 1px 2px rgba(0,0,0,.04);transition:transform .15s}
 .card:active{transform:scale(.985)}
 .app-icon{width:68px;height:68px;min-width:68px;border-radius:17px;margin-right:14px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.10);overflow:hidden}
-.app-icon img{width:100%;height:100%;object-fit:contain;padding:7px}
+.app-icon img{width:100%;height:100%;object-fit:cover;padding:0}
 .card-info{min-width:0;flex:1}
 .app-name{font-size:16px;font-weight:720;line-height:1.25;letter-spacing:-.2px;overflow-wrap:anywhere}
 .version{color:#888;font-size:12px;margin-top:6px}
+.ios{color:#888;font-size:11px;margin-top:4px}
 .install{display:inline-flex;align-items:center;justify-content:center;min-width:90px;margin-left:9px;padding:10px 12px;border-radius:13px;background:#111;color:#fff;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
 .install:hover{background:#2b2b2b}
 .no-results{display:none;text-align:center;color:#888;padding:40px 20px;font-size:16px}
@@ -75,64 +76,63 @@ body{margin:0;background:#f5f5f7;color:#111;font-family:-apple-system,BlinkMacSy
 
 <script>
 const apps = [
-{group:"banks",name:"Альфа",version:"Последняя версия",url:"https://bosskin-pro.github.io/alpha-ipa/",domain:"alfabank.ru"},
-{group:"banks",name:"Альфа Инвестиции ToRefresh",version:"1.3.0",url:"https://bosskin-pro.github.io/alphainvest-ipa/",domain:"alfabank.ru"},
-{group:"banks",name:"ВТБ Бизнес AthleoPro",version:"1.2601.1",url:"https://bosskin-pro.github.io/VTBBiznes-ipa/",domain:"vtb.ru"},
-{group:"banks",name:"ВТБ Инвестиции GetQuot",version:"2.0.0",url:"https://bosskin-pro.github.io/VTBinvest-ipa/",domain:"vtb.ru"},
-{group:"banks",name:"Газпром",version:"Последняя версия",url:"https://bosskin-pro.github.io/gazprom-ipa/",domain:"gazprombank.ru"},
-{group:"banks",name:"Газпром Инвестиции — Billfo",version:"1.159.21",url:"https://bosskin-pro.github.io/gazprominvest-ipa/",domain:"gazprombank.ru"},
-{group:"banks",name:"МТС Банк Дом йоги",version:"10.0.0",url:"https://bosskin-pro.github.io/MTSBank-ipa/",domain:"mtsbank.ru"},
-{group:"banks",name:"Открытие Банк Open Digital",version:"4.08",url:"https://bosskin-pro.github.io/openbank-ipa/",domain:"open.ru"},
-{group:"banks",name:"Ренессанс",version:"Последняя версия",url:"https://bosskin-pro.github.io/renessans-ipa/",domain:"rencredit.ru"},
-{group:"banks",name:"Россельхоз Банк РСХБ",version:"22.10.2",url:"https://bosskin-pro.github.io/rsxb-ipa/",domain:"rshb.ru"},
-{group:"banks",name:"СБЕР",version:"Последняя версия",url:"https://bosskin-pro.github.io/sber-ipa/",domain:"sberbank.ru"},
-{group:"banks",name:"СБЕР Бизнес Al dente",version:"4.00.0",url:"https://bosskin-pro.github.io/sberbussines-ipa/",domain:"sberbank.ru"},
-{group:"banks",name:"СберИнвестиции",version:"Последняя версия",url:"https://bosskin-pro.github.io/sberinvest-ipa/",domain:"sberbank.ru"},
-{group:"banks",name:"СберKids",version:"Последняя версия",url:"https://bosskin-pro.github.io/sberkids-ipa/",domain:"sberbank.ru"},
-{group:"services",name:"Сбер Mobile",version:"Последняя версия",url:"https://bosskin-pro.github.io/sbermobail-ipa/",domain:"sberbank.ru"},
-{group:"banks",name:"Совкомбанк Синоптик+",version:"1.7.0",url:"https://bosskin-pro.github.io/sovkom-ipa/",domain:"sovcombank.ru"},
-{group:"banks",name:"Т-Инвестиции SilentFund",version:"1.3.1",url:"https://bosskin-pro.github.io/tinkoffinvest-ipa/",domain:"tbank.ru"},
-{group:"banks",name:"Тинькофф",version:"Последняя версия",url:"https://bosskin-pro.github.io/tinkoff-ipa/",domain:"tbank.ru"},
-{group:"banks",name:"УБРиР — РУбли",version:"5.18.0",url:"https://bosskin-pro.github.io/ubrir-ipa/",domain:"ubrr.ru"},
-{group:"banks",name:"Yandex Pay",version:"0.234.4",url:"https://bosskin-pro.github.io/yandexpay-ipa/",domain:"pay.yandex.ru"},
-
-{group:"services",name:"2ГИС",version:"7.27.1",url:"https://bosskin-pro.github.io/2gis-ipa/",domain:"2gis.ru"},
-{group:"services",name:"Авито",version:"Последняя версия",url:"https://bosskin-pro.github.io/avito-ipa/",domain:"avito.ru"},
-{group:"services",name:"Газпромнефть Бак+Бонус",version:"1.1.1",url:"https://bosskin-pro.github.io/gazpromneft-ipa/",domain:"azs.gazprom-neft.ru",icon:"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2307984a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300652f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2227%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M64%2020c-13%2017-20%2028-20%2042a20%2020%200%200%200%2040%200c0-14-7-25-20-42zm0%2019c7%2010%2010%2017%2010%2023a10%2010%200%200%201-20%200c0-6%203-13%2010-23z%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2298%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2225%22%20font-weight%3D%22800%22%20fill%3D%22%23fff%22%3E%D0%93%D0%9F%D0%9D%3C/text%3E%3C/svg%3E"},
-{group:"services",name:"ДомРу — ПроСкорость",version:"1.2.2",url:"https://bosskin-pro.github.io/domru-ipa/",domain:"dom.ru"},
-{group:"services",name:"Лента",version:"Последняя версия",url:"https://bosskin-pro.github.io/lenta-ipa/",domain:"lenta.com"},
-{group:"services",name:"Лукойл",version:"Последняя версия",url:"https://bosskin-pro.github.io/lukoil-ipa/",domain:"lukoil.ru"},
-{group:"services",name:"Облако Mail",version:"9.92.0",url:"https://bosskin-pro.github.io/OblakoMail-ipa/",domain:"cloud.mail.ru"},
-{group:"services",name:"Одноклассники",version:"11.63.1",url:"https://bosskin-pro.github.io/ok-ipa/",domain:"ok.ru"},
-{group:"services",name:"Okko",version:"Последняя версия",url:"https://bosskin-pro.github.io/okko-ipa/",domain:"okko.tv"},
-{group:"services",name:"Почта Mail",version:"Последняя версия",url:"https://bosskin-pro.github.io/PochtaMail-ipa/",domain:"mail.ru"},
-{group:"services",name:"РЖД",version:"1.47.2",url:"https://bosskin-pro.github.io/rzd-ipa/",domain:"rzd.ru"},
-{group:"services",name:"Тинькофф Mobile",version:"Последняя версия",url:"https://bosskin-pro.github.io/tinkoffmobail-ipa/",domain:"tbank.ru"},
-{group:"services",name:"Happ",version:"5.2.0",url:"https://bosskin-pro.github.io/happ-ipa/",domain:"github.com",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4a/6f/e2/4a6fe257-11b0-5b12-6084-3b6d50d0925c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.webp"},
-{group:"services",name:"INCY",version:"2.7.4",url:"https://bosskin-pro.github.io/incy-ipa/",domain:"incy.io",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/31/8f/74318f5f-a3fa-c961-27f2-fa325a25b06d/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.webp"},
-{group:"services",name:"MAX",version:"Последняя версия",url:"https://bosskin-pro.github.io/max-ipa/",domain:"max.ru"},
-{group:"services",name:"MAX Yaqin Messenger",version:"1.3.0",url:"https://bosskin-pro.github.io/maxyaqin-ipa/",domain:"max.ru"},
-{group:"services",name:"Premier",version:"1.2.0",url:"https://bosskin-pro.github.io/premier-ipa/",domain:"premier.one"},
-{group:"services",name:"RuTube",version:"Последняя версия",url:"https://bosskin-pro.github.io/rutube-ipa/",domain:"rutube.ru"},
-{group:"services",name:"VK",version:"Последняя версия",url:"https://bosskin-pro.github.io/vk-ipa/",domain:"vk.com"},
-{group:"services",name:"VK Video",version:"8.183",url:"https://bosskin-pro.github.io/vkvideo-ipa/",domain:"vkvideo.ru"},
-{group:"services",name:"VK Клипы",version:"Последняя версия",url:"https://bosskin-pro.github.io/vkklip-ipa/",domain:"vk.com"},
-{group:"services",name:"VK Музыка",version:"Последняя версия",url:"https://bosskin-pro.github.io/vkmusik-ipa/",domain:"music.vk.com"},
-{group:"services",name:"ChatGPT",version:"1.2026.230",url:"https://bosskin-pro.github.io/chatGPT-ipa/",domain:"openai.com"},
-{group:"banks",name:"СБЕР Вжух — Вслед",version:"1.0.1",url:"https://bosskin-pro.github.io/sbervzyx-ipa/",domain:"sberbank.ru"},
-{group:"services",name:"Лента — оригинал",version:"6.81.0",url:"https://bosskin-pro.github.io/lentaorig-ipa/",domain:"lenta.com"},
-{group:"banks",name:"НовикомБанк LogistIn",version:"5.9.4",url:"https://bosskin-pro.github.io/novikombank-ipa/",domain:"novikom.ru"},
-{group:"services",name:"Сбер Звук — Мой поток",version:"1.2",url:"https://bosskin-pro.github.io/sberzvyk-ipa/",domain:"zvuk.com"},
-{group:"banks",name:"СБЕР Инвестиции — Горизонт познания",version:"4.6.0",url:"https://bosskin-pro.github.io/sbernvestgor-ipa/",domain:"sberbank.ru"},
-{group:"services",name:"Google Gemini",version:"1.2026.4770304",url:"https://bosskin-pro.github.io/gemini-ipa/",domain:"gemini.google.com"},
-{group:"services",name:"VK — Вкусняшка (Гуляем вместе)",version:"1.0.4",url:"https://bosskin-pro.github.io/vkvkys-ipa/",domain:"vk.com"},
-{group:"services",name:"VK — Во дворе для своих",version:"1.0.5",url:"https://bosskin-pro.github.io/vkvodvore-ipa/",domain:"vk.com"},
-{group:"services",name:"VK Messenger",version:"1.307",url:"https://bosskin-pro.github.io/vkmessenger-ipa/",domain:"vk.com"},
-{group:"services",name:"Авито Anero",version:"230.1",url:"https://bosskin-pro.github.io/avitoanero-ipa/",domain:"avito.ru"},
-{group:"services",name:"Авито PatrolKit",version:"234.0",url:"https://bosskin-pro.github.io/avitopatrolkit-ipa/",domain:"avito.ru"},
-{group:"services",name:"Ozon Seller",version:"4.44.0",url:"https://bosskin-pro.github.io/ozonseller-ipa/",domain:"seller.ozon.ru"},
-{group:"services",name:"RuTube — Slicing Dices",version:"1.3.0",url:"https://bosskin-pro.github.io/rutubeslic-ipa/",domain:"rutube.ru"},
-{group:"services",name:"VK Музыка — Тропа",version:"1.3",url:"https://bosskin-pro.github.io/vkmusiktropa-ipa/",domain:"music.vk.com"}
+{"group":"services","name":"2ГИС","version":"2GIS · 7.27.1","ios":"16.0","url":"https://bosskin-pro.github.io/2gis-ipa/","icon":"https://bosskin.ru/app-icons/2gis.png","keywords":"2ГИС 2gis"},
+{"group":"services","name":"Авито","version":"200.5","ios":"15.2","url":"https://bosskin-pro.github.io/avito-ipa/","icon":"https://bosskin.ru/app-icons/avito.png","keywords":"Авито avito"},
+{"group":"services","name":"Авито","version":"PatrolKit · 234.0","ios":"16.0","url":"https://bosskin-pro.github.io/avitopatrolkit-ipa/","icon":"https://bosskin.ru/app-icons/avitopatrolkit.png","keywords":"Авито PatrolKit avitopatrolkit"},
+{"group":"services","name":"Авито","version":"Anero · 230.1","ios":"16.0","url":"https://bosskin-pro.github.io/avitoanero-ipa/","icon":"https://bosskin.ru/app-icons/avitoanero.png","keywords":"Авито Anero avitoanero"},
+{"group":"banks","name":"Альфа-Банк","version":"A-Interior · 1.2","ios":"14.0","url":"https://bosskin-pro.github.io/alpha-ipa/","icon":"https://bosskin.ru/app-icons/alfa.png","keywords":"Альфа alfa"},
+{"group":"banks","name":"Альфа-Инвестиции","version":"Move Up · 1.2.0","ios":"16.0","url":"https://bosskin-pro.github.io/alphainvest-ipa/","icon":"https://bosskin.ru/app-icons/alphainvest.png","keywords":"Альфа Инвестиции ToRefresh alphainvest"},
+{"group":"banks","name":"Банк Открытие","version":"Open Digital · 4.08","ios":"14.0","url":"https://bosskin-pro.github.io/openbank-ipa/","icon":"https://bosskin.ru/app-icons/openbank.png","keywords":"Открытие Банк Open Digital openbank"},
+{"group":"services","name":"ВКонтакте","version":"VK · 8.183","ios":"17.6","url":"https://bosskin-pro.github.io/vk-ipa/","icon":"https://bosskin.ru/app-icons/vk.png","keywords":"VK vk"},
+{"group":"banks","name":"ВТБ Бизнес","version":"AthleoPro · 1.2601.1","ios":"16.0","url":"https://bosskin-pro.github.io/VTBBiznes-ipa/","icon":"https://bosskin.ru/app-icons/vtbbiznes.png","keywords":"ВТБ Бизнес AthleoPro vtbbiznes"},
+{"group":"banks","name":"ВТБ Мои Инвестиции","version":"GetQuot · 2.0.0","ios":"15.6","url":"https://bosskin-pro.github.io/VTBinvest-ipa/","icon":"https://bosskin.ru/app-icons/vtbinvest.png","keywords":"ВТБ Инвестиции GetQuot vtbinvest"},
+{"group":"banks","name":"Газпром Инвестиции","version":"Billfo · 1.159.21","ios":"15.1","url":"https://bosskin-pro.github.io/gazprominvest-ipa/","icon":"https://bosskin.ru/app-icons/gazprominvest.png","keywords":"Газпром Инвестиции — Billfo gazprominvest"},
+{"group":"banks","name":"Газпромбанк","version":"Цифровой сейф · 6.1.3","ios":"16.0","url":"https://bosskin-pro.github.io/gazprom-ipa/","icon":"https://bosskin.ru/app-icons/gazprom.png","keywords":"Газпром gazprom"},
+{"group":"services","name":"Газпромнефть","version":"Бак+Бонус · 1.1.1","ios":"15.0","url":"https://bosskin-pro.github.io/gazpromneft-ipa/","icon":"https://bosskin.ru/app-icons/gazpromneft.png","keywords":"Газпромнефть Бак+Бонус gazpromneft"},
+{"group":"services","name":"Дом.ру","version":"ПроСкорость · 1.2.2","ios":"18.0","url":"https://bosskin-pro.github.io/domru-ipa/","icon":"https://bosskin.ru/app-icons/domru.png","keywords":"ДомРу — ПроСкорость domru"},
+{"group":"services","name":"Лента","version":"Легко · 6.89.0","ios":"16.0","url":"https://bosskin-pro.github.io/lenta-ipa/","icon":"https://bosskin.ru/app-icons/lenta.png","keywords":"Лента lenta"},
+{"group":"services","name":"Лента","version":"6.81.0","ios":"14.4","url":"https://bosskin-pro.github.io/lentaorig-ipa/","icon":"https://bosskin.ru/app-icons/lentaorig.png","keywords":"Лента — оригинал lentaorig"},
+{"group":"services","name":"Лукойл","version":"4.11.0","ios":"14.0","url":"https://bosskin-pro.github.io/lukoil-ipa/","icon":"https://bosskin.ru/app-icons/lukoil.png","keywords":"Лукойл lukoil"},
+{"group":"banks","name":"МТС Банк","version":"Дом йоги · 10.0.0","ios":"14.0","url":"https://bosskin-pro.github.io/MTSBank-ipa/","icon":"https://bosskin.ru/app-icons/mtsbank.png","keywords":"МТС Банк Дом йоги mtsbank"},
+{"group":"banks","name":"НовикомБанк","version":"LogistIn · 5.9.4","ios":"15.0","url":"https://bosskin-pro.github.io/novikombank-ipa/","icon":"https://bosskin.ru/app-icons/novikombank.png","keywords":"НовикомБанк LogistIn novikombank"},
+{"group":"services","name":"Облако Mail","version":"9.92.0","ios":"15.0","url":"https://bosskin-pro.github.io/OblakoMail-ipa/","icon":"https://bosskin.ru/app-icons/oblakomail.png","keywords":"Облако Mail oblakomail"},
+{"group":"services","name":"Одноклассники","version":"11.63.1","ios":"15.6","url":"https://bosskin-pro.github.io/ok-ipa/","icon":"https://bosskin.ru/app-icons/ok.png","keywords":"Одноклассники ok"},
+{"group":"services","name":"Почта Mail","version":"15.92.0","ios":"16.0","url":"https://bosskin-pro.github.io/PochtaMail-ipa/","icon":"https://bosskin.ru/app-icons/pochtamail.png","keywords":"Почта Mail pochtamail"},
+{"group":"banks","name":"Ренессанс","version":"149.0.0","ios":"15.0","url":"https://bosskin-pro.github.io/renessans-ipa/","icon":"https://bosskin.ru/app-icons/renessans.png","keywords":"Ренессанс renessans"},
+{"group":"services","name":"РЖД","version":"РЖД Пассажирам · 1.47.2","ios":"12.0","url":"https://bosskin-pro.github.io/rzd-ipa/","icon":"https://bosskin.ru/app-icons/rzd.png","keywords":"РЖД rzd"},
+{"group":"banks","name":"Россельхозбанк","version":"РСХБ · 22.10.2","ios":"12.0","url":"https://bosskin-pro.github.io/rsxb-ipa/","icon":"https://bosskin.ru/app-icons/rsxb.png","keywords":"Россельхоз Банк РСХБ rsxb"},
+{"group":"banks","name":"СБЕР","version":"Онлайн · 17.6.1","ios":"15.0","url":"https://bosskin-pro.github.io/sber-ipa/","icon":"https://bosskin.ru/app-icons/sber.png","keywords":"СБЕР sber"},
+{"group":"banks","name":"Сбер Вжух — оплата Apple Watch","version":"Вслед · 1.0.1","ios":"17.0","url":"https://bosskin-pro.github.io/sbervzyx-ipa/","icon":"https://bosskin.ru/app-icons/sbervzyx-watch.png","keywords":"СБЕР Вжух — Вслед sbervzyx"},
+{"group":"services","name":"Сбер Звук","version":"Мой поток · 1.2","ios":"17.0","url":"https://bosskin-pro.github.io/sberzvyk-ipa/","icon":"https://bosskin.ru/app-icons/sberzvyk.png","keywords":"Сбер Звук — Мой поток sberzvyk"},
+{"group":"services","name":"Сбер Mobile","version":"Мобио · 1.0.1","ios":"16.6","url":"https://bosskin-pro.github.io/sbermobail-ipa/","icon":"https://bosskin.ru/app-icons/sbermobail.png","keywords":"Сбер Mobile sbermobail"},
+{"group":"banks","name":"СберБизнес","version":"Al dente · 4.00.0","ios":"15.0","url":"https://bosskin-pro.github.io/sberbussines-ipa/","icon":"https://bosskin.ru/app-icons/sberbussines.png","keywords":"СБЕР Бизнес Al dente sberbussines"},
+{"group":"banks","name":"СберИнвестиции","version":"Сияние · 4.3.0","ios":"16.0","url":"https://bosskin-pro.github.io/sberinvest-ipa/","icon":"https://bosskin.ru/app-icons/sberinvest.png","keywords":"СберИнвестиции sberinvest"},
+{"group":"banks","name":"СберИнвестиции","version":"Горизонт · 4.6.0","ios":"16.0","url":"https://bosskin-pro.github.io/sbernvestgor-ipa/","icon":"https://bosskin.ru/app-icons/sbernvestgor.png","keywords":"СБЕР Инвестиции — Горизонт познания sbernvestgor"},
+{"group":"banks","name":"СберKids","version":"SpeakaBoo · 2.1","ios":"15.0","url":"https://bosskin-pro.github.io/sberkids-ipa/","icon":"https://bosskin.ru/app-icons/sberkids.png","keywords":"СберKids sberkids"},
+{"group":"banks","name":"Совкомбанк","version":"Синоптик+ · 1.7.0","ios":"17.0","url":"https://bosskin-pro.github.io/sovkom-ipa/","icon":"https://bosskin.ru/app-icons/sovkom.png","keywords":"Совкомбанк Синоптик+ sovkom"},
+{"group":"banks","name":"Т-Банк","version":"Spotluma · 2.8.2","ios":"16.0","url":"https://bosskin-pro.github.io/tinkoff-ipa/","icon":"https://bosskin.ru/app-icons/tbank.png","keywords":"Тинькофф tbank"},
+{"group":"banks","name":"Т-Инвестиции","version":"FuelInTime · 1.3.1.ipa","ios":"16.0","url":"https://bosskin-pro.github.io/tinkoffinvest-ipa/","icon":"https://bosskin.ru/app-icons/tinkoffinvest.png","keywords":"Т-Инвестиции SilentFund tinkoffinvest"},
+{"group":"services","name":"Т-Мобайл","version":"TIMOB · 4.9.1","ios":"16.0","url":"https://bosskin-pro.github.io/tinkoffmobail-ipa/","icon":"https://bosskin.ru/app-icons/tinkoffmobail.png","keywords":"Тинькофф Mobile tinkoffmobail"},
+{"group":"banks","name":"УБРиР","version":"РУбли · 5.18.0","ios":"15.0","url":"https://bosskin-pro.github.io/ubrir-ipa/","icon":"https://bosskin.ru/app-icons/ubrir.png","keywords":"УБРиР — РУбли ubrir"},
+{"group":"services","name":"ChatGPT","version":"1.2026.315","ios":"18.0","url":"https://bosskin-pro.github.io/chatGPT-ipa/","icon":"https://bosskin.ru/app-icons/chatgpt.png","keywords":"ChatGPT chatgpt"},
+{"group":"services","name":"Google Gemini","version":"1.2026.4770304","ios":"18.2","url":"https://bosskin-pro.github.io/gemini-ipa/","icon":"https://bosskin.ru/app-icons/gemini.png","keywords":"Google Gemini gemini"},
+{"group":"services","name":"Happ","version":"6.4.0","ios":"15.0","url":"https://bosskin-pro.github.io/happ-ipa/","icon":"https://bosskin.ru/app-icons/happ.png","keywords":"Happ happ"},
+{"group":"services","name":"INCY","version":"2.7.4","ios":"15.0","url":"https://bosskin-pro.github.io/incy-ipa/","icon":"https://bosskin.ru/app-icons/incy.png","keywords":"INCY incy"},
+{"group":"services","name":"MAX","version":"26.17.3","ios":"15.5","url":"https://bosskin-pro.github.io/max-ipa/","icon":"https://bosskin.ru/app-icons/max.png","keywords":"MAX max"},
+{"group":"services","name":"MAX","version":"Yaqin Messenger · 1.3.0","ios":"15.5","url":"https://bosskin-pro.github.io/maxyaqin-ipa/","icon":"https://bosskin.ru/app-icons/maxyaqin.png","keywords":"MAX Yaqin Messenger maxyaqin"},
+{"group":"services","name":"Okko","version":"14.4.0","ios":"16.0","url":"https://bosskin-pro.github.io/okko-ipa/","icon":"https://bosskin.ru/app-icons/okko.png","keywords":"Okko okko"},
+{"group":"services","name":"Ozon Seller","version":"4.44.0","ios":"15.0","url":"https://bosskin-pro.github.io/ozonseller-ipa/","icon":"https://bosskin.ru/app-icons/ozonseller.png","keywords":"Ozon Seller ozonseller"},
+{"group":"services","name":"PREMIER","version":"PianoWave · 1.2.0","ios":"16.0","url":"https://bosskin-pro.github.io/premier-ipa/","icon":"https://bosskin.ru/app-icons/premier.png","keywords":"Premier premier"},
+{"group":"services","name":"RUTUBE","version":"46.4.1","ios":"14.0","url":"https://bosskin-pro.github.io/rutube-ipa/","icon":"https://bosskin.ru/app-icons/rutube.png","keywords":"RuTube rutube"},
+{"group":"services","name":"RUTUBE","version":"Slicing Dices · 1.3.0","ios":"16.0","url":"https://bosskin-pro.github.io/rutubeslic-ipa/","icon":"https://bosskin.ru/app-icons/rutubeslic.png","keywords":"RuTube — Slicing Dices rutubeslic"},
+{"group":"services","name":"VK · Вкусняшка","version":"Вкусняшка · 1.0.4","ios":"17.6","url":"https://bosskin-pro.github.io/vkvkys-ipa/","icon":"https://bosskin.ru/app-icons/vkvkys.png","keywords":"VK — Вкусняшка (Гуляем вместе) vkvkys"},
+{"group":"services","name":"VK · Во дворе","version":"Во дворе для своих · 1.0.5","ios":"17.6","url":"https://bosskin-pro.github.io/vkvodvore-ipa/","icon":"https://bosskin.ru/app-icons/vkvodvore-blue.png","keywords":"VK — Во дворе для своих vkvodvore"},
+{"group":"services","name":"VK Клипы","version":"1.115","ios":"14.0","url":"https://bosskin-pro.github.io/vkklip-ipa/","icon":"https://bosskin.ru/app-icons/vkklip.png","keywords":"VK Клипы vkklip"},
+{"group":"services","name":"VK Мессенджер","version":"VK Messenger · 1.307","ios":"17.6","url":"https://bosskin-pro.github.io/vkmessenger-ipa/","icon":"https://bosskin.ru/app-icons/vkmessenger.png","keywords":"VK Messenger vkmessenger"},
+{"group":"services","name":"VK Музыка","version":"VK Music · 8.30.1","ios":"16.6","url":"https://bosskin-pro.github.io/vkmusik-ipa/","icon":"https://bosskin.ru/app-icons/vkmusik.png","keywords":"VK Музыка vkmusik"},
+{"group":"services","name":"VK Музыка","version":"Tropa · 1.3","ios":"16.6","url":"https://bosskin-pro.github.io/vkmusiktropa-ipa/","icon":"https://bosskin.ru/app-icons/vkmusiktropa.png","keywords":"VK Музыка — Тропа vkmusiktropa"},
+{"group":"services","name":"VK Video","version":"8.183","ios":"17.6","url":"https://bosskin-pro.github.io/vkvideo-ipa/","icon":"https://bosskin.ru/app-icons/vkvideo.png","keywords":"VK Video vkvideo"},
+{"group":"banks","name":"Yandex Pay","version":"Яндекс Банк · 0.234.4","ios":"15.0","url":"https://bosskin-pro.github.io/yandexpay-ipa/","icon":"https://bosskin.ru/app-icons/yandexpay.png","keywords":"Yandex Pay yandexpay"}
 ];
 
 const collator = new Intl.Collator("ru", {sensitivity:"base",numeric:true});
@@ -146,7 +146,7 @@ function render(){
       const icon=document.createElement("div");
       icon.className="app-icon";
       const img=document.createElement("img");
-      img.src=a.icon || ("https://www.google.com/s2/favicons?domain="+encodeURIComponent(a.domain)+"&sz=128");
+      img.src=a.icon;
       img.alt="";
       img.loading="lazy";
       img.onerror=()=>{icon.innerHTML='<span style="font-size:25px;font-weight:800;color:#555">'+a.name.slice(0,1).toUpperCase()+'</span>';};
@@ -159,7 +159,11 @@ function render(){
       const version=document.createElement("div");
       version.className="version";
       version.textContent=a.version;
-      info.append(name,version);
+      const ios=document.createElement("div");
+      ios.className="ios";
+      ios.textContent="iOS "+a.ios+"+";
+      info.append(name,version,ios);
+      card.dataset.keywords=a.keywords;
       const link=document.createElement("a");
       link.className="install";
       link.href=a.url;
@@ -177,7 +181,7 @@ search.addEventListener("input",function(){
   const query=this.value.toLowerCase().trim();
   let visible=0;
   document.querySelectorAll(".card").forEach(card=>{
-    const show=card.innerText.toLowerCase().includes(query);
+    const show=(card.innerText+" "+(card.dataset.keywords||"")).toLowerCase().includes(query);
     card.style.display=show?"":"none";
     if(show)visible++;
   });
